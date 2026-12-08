@@ -1,0 +1,6 @@
+﻿- min_years used the LAST number in a range, so "0-2 yrs" and "1-3 years" were rejected. Now it uses the first number.
+- normalize_city looked up aliases case-sensitively. Now it lowercases the key first.
+- dedupe compared raw company/title/city, so ALL-CAPS copies and alias cities slipped through. The key is now casefolded and uses the normalized city.
+- Added search() (city + title substring, newest first) and a Flask GET /jobs endpoint.
+- Not done: no pagination, no caching, no extra tests of my own for search().
+- Thrown away: my first idea of judging "fresher" from the job title, because titles like "Senior Software Engineer" with "Internship" showed it was unreliable.
